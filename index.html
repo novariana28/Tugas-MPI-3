@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lereng Permasalahan Remaja - Media Pembelajaran Interaktif</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS Styling for Animations & Theme Tuning -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 10% 20%, rgba(243, 244, 246, 1) 0%, rgba(224, 231, 255, 0.4) 100%);
+        }
+        
+        /* Custom scrollbar for content areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 1);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(191, 219, 254, 1);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(147, 197, 253, 1);
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Wave and gradient animations */
+        @keyframes pulse-soft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .character-float {
+            animation: pulse-soft 4s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.4); }
+        }
+        .ar-viewport-glow {
+            animation: glow 3s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 md:p-6 flex items-center justify-center overflow-x-hidden">
+
+    <!-- MAIN INTERACTIVE CONTAINER (Designed with 16:9 ratio in mind for widescreen layouts) -->
+    <div class="w-full max-w-7xl aspect-[16/9] min-h-[680px] bg-slate-100/40 rounded-3xl shadow-2xl border border-slate-200/60 overflow-hidden flex flex-col justify-between p-4 md:p-6 relative">
+        
+        <!-- Decorative Floating Background Blobs -->
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-purple-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-pulse"></div>
+        <div class="absolute -bottom-10 right-10 w-52 h-52 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/3 w-44 h-44 bg-blue-300 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse" style="animation-delay: 4s;"></div>
+
+        <!-- HEADER PANEL: Title, Meta, Author Identity -->
+        <header class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-200/80">
+            <div>
+                <div class="flex items-center gap-3">
+                    <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        Kelas X SMA • Fase E
+                    </span>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <i class="fa-solid fa-graduation-cap"></i> Bimbingan Konseling
+                    </span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight mt-1 flex items-center gap-2">
+                    Lereng Permasalahan Remaja
+                    <span class="text-xs font-medium text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 hidden md:inline-block">
+                        Media Interaktif 3D/AR
+                    </span>
+                </h1>
+                <p class="text-xs md:text-sm text-slate-500 font-medium">Platform Eksplorasi Pembentukan Identitas Diri & Tantangan Remaja Modern</p>
+            </div>
+            
+            <!-- Author Card Badge -->
+            <div class="flex items-center gap-3 bg-white/90 border border-slate-200/70 p-2.5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 self-stretch md:self-auto">
+                <div class="w-10 h-10 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center text-white font-bold shadow-inner">
+                    NR
+                </div>
+                <div class="text-left">
+                    <p class="text-xs font-bold text-slate-800">Nova Riana, S.Pd.</p>
+                    <p class="text-[10px] text-slate-500">SMAN 1 Semendawai Suku III</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- CORE CONTENT SECTION: 40% Left Side Navigation/Content & 60% Right Side 3D/AR Frame -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-4 flex-grow relative z-10 items-stretch">
+            
+            <!-- LEFT PANEL: Dynamic Educational Panel (40%) -->
+            <div class="lg:col-span-5 flex flex-col justify-between bg-white/80 border border-slate-200/60 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                
+                <!-- Tab Menu Buttons (Modern Pill Cards) -->
+                <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100/80 rounded-xl mb-4">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg text-xs font-bold transition-all duration-300 bg-white text-indigo-600 shadow-sm border border-slate-200/40">
+                        <span class="text-lg mb-0.5">📚</span>
+                        <span>Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg text-xs font-bold text-slate-500 hover:text-indigo-600 hover:bg-white/50 transition-all duration-300">
+                        <span class="text-lg mb-0.5">📝</span>
+                        <span>Materi</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg text-xs font-bold text-slate-500 hover:text-indigo-600 hover:bg-white/50 transition-all duration-300">
+                        <span class="text-lg mb-0.5">❓</span>
+                        <span>Kuis Interaktif</span>
+                    </button>
+                </div>
+
+                <!-- CONTENT TAB: Tujuan Pembelajaran -->
+                <div id="tab-tujuan" class="tab-content flex-grow overflow-y-auto custom-scrollbar pr-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="p-2 bg-indigo-50 rounded-lg text-indigo-600 text-sm font-bold">📋 Target Pembelajaran</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mb-2">Tujuan Utama Fase E (Kelas X)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">Peserta didik mampu mengidentifikasi, menganalisis, serta mengelola berbagai permasalahan remaja guna membangun konsep diri yang sehat, harmonis, adaptif, serta berorientasi pada masa depan cerah.</p>
+                        
+                        <!-- List of specific goals -->
+                        <div class="space-y-3">
+                            <div class="flex gap-3 items-start p-2.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-indigo-100 transition-all">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold mt-0.5 shrink-0">1</span>
+                                <p class="text-xs text-slate-600 leading-normal"><strong class="text-slate-700 block">Kecerdasan Sosial & Pergaulan</strong> Mampu membedakan pergaulan sehat dengan pengaruh negatif kelompok sebaya (peer pressure).</p>
+                            </div>
+                            <div class="flex gap-3 items-start p-2.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-indigo-100 transition-all">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold mt-0.5 shrink-0">2</span>
+                                <p class="text-xs text-slate-600 leading-normal"><strong class="text-slate-700 block">Pengenalan Emosi & Kepercayaan Diri</strong> Mengidentifikasi naik-turunnya emosi remaja serta cara menumbuhkan penerimaan diri positif.</p>
+                            </div>
+                            <div class="flex gap-3 items-start p-2.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-indigo-100 transition-all">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold mt-0.5 shrink-0">3</span>
+                                <p class="text-xs text-slate-600 leading-normal"><strong class="text-slate-700 block">Cita-Cita & Karir Masa Depan</strong> Menyusun peta jalan hidup pribadi demi mempersiapkan integrasi masa transisi dewasa awal.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bottom Tip Banner -->
+                    <div class="mt-4 p-3 bg-gradient-to-r from-amber-50 to-amber-100/50 rounded-xl border border-amber-200/60 flex items-center gap-2.5">
+                        <span class="text-lg">💡</span>
+                        <p class="text-[10px] text-amber-800 leading-tight"><strong>Petunjuk:</strong> Gunakan visualisasi lereng 3D di sebelah kanan untuk mengeksplorasi analogi tingkat permasalahan remaja!</p>
+                    </div>
+                </div>
+
+                <!-- CONTENT TAB: Uraian Materi -->
+                <div id="tab-materi" class="tab-content hidden flex-grow overflow-y-auto custom-scrollbar pr-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 bg-purple-50 rounded-lg text-purple-600 text-sm font-bold">📝 Ringkasan Materi</span>
+                        <span class="text-[10px] text-purple-600 bg-purple-100/60 px-2 py-0.5 rounded-full font-medium">4 Kategori Utama</span>
+                    </div>
+
+                    <!-- Accordion/Selector for Sub-materi -->
+                    <div class="space-y-2.5">
+                        <!-- Sub-materi 1 -->
+                        <div class="border border-slate-200/60 rounded-xl overflow-hidden bg-slate-50/50 transition-all">
+                            <button onclick="toggleAccordion('materi-1')" class="w-full text-left p-3 flex justify-between items-center hover:bg-slate-50 transition-all">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="text-sm">🤝</span> 1. Pergaulan Sehat vs Toksik
+                                </span>
+                                <i id="icon-materi-1" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div id="body-materi-1" class="hidden p-3 pt-0 text-xs text-slate-600 border-t border-slate-100 bg-white leading-relaxed">
+                                Remaja rentan terjerumus dalam tekanan kelompok (peer pressure). Pergaulan yang salah dapat mengikis integritas moral. Penting membatasi diri dan memilih sirkel pertemanan yang saling mendukung (supportive circle).
+                            </div>
+                        </div>
+
+                        <!-- Sub-materi 2 -->
+                        <div class="border border-slate-200/60 rounded-xl overflow-hidden bg-slate-50/50 transition-all">
+                            <button onclick="toggleAccordion('materi-2')" class="w-full text-left p-3 flex justify-between items-center hover:bg-slate-50 transition-all">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="text-sm">🌟</span> 2. Kepercayaan Diri & Identitas
+                                </span>
+                                <i id="icon-materi-2" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div id="body-materi-2" class="hidden p-3 pt-0 text-xs text-slate-600 border-t border-slate-100 bg-white leading-relaxed">
+                                Krisis identitas (Identity vs Role Confusion) adalah hal normal bagi siswa kelas X. Menghargai kelebihan diri sendiri, berhenti membandingkan hidup di media sosial, dan menerima kelemahan adalah kunci kepercayaan diri yang kuat.
+                            </div>
+                        </div>
+
+                        <!-- Sub-materi 3 -->
+                        <div class="border border-slate-200/60 rounded-xl overflow-hidden bg-slate-50/50 transition-all">
+                            <button onclick="toggleAccordion('materi-3')" class="w-full text-left p-3 flex justify-between items-center hover:bg-slate-50 transition-all">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="text-sm">🌋</span> 3. Pengendalian Emosi (Remaja)
+                                </span>
+                                <i id="icon-materi-3" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div id="body-materi-3" class="hidden p-3 pt-0 text-xs text-slate-600 border-t border-slate-100 bg-white leading-relaxed">
+                                Hormon yang fluktuatif memicu perubahan mood secara ekstrem (mood swings). Pengendalian emosi bisa dicapai melalui teknik pernapasan dalam, jurnalisme harian, meditasi, dan komunikasi terbuka dengan konselor sekolah/ortu.
+                            </div>
+                        </div>
+
+                        <!-- Sub-materi 4 -->
+                        <div class="border border-slate-200/60 rounded-xl overflow-hidden bg-slate-50/50 transition-all">
+                            <button onclick="toggleAccordion('materi-4')" class="w-full text-left p-3 flex justify-between items-center hover:bg-slate-50 transition-all">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="text-sm">🎯</span> 4. Cita-Cita & Ekspektasi Orang Tua
+                                </span>
+                                <i id="icon-materi-4" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div id="body-materi-4" class="hidden p-3 pt-0 text-xs text-slate-600 border-t border-slate-100 bg-white leading-relaxed">
+                                Sering kali terjadi pertentangan antara minat pribadi dengan keinginan orang tua. Menjembatani hal ini memerlukan komunikasi asertif, pemetaan minat bakat sejak dini, serta pemahaman realistis atas peluang karir masa depan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teen Character Representation -->
+                    <div class="mt-4 p-3 bg-indigo-50/75 rounded-2xl flex items-center gap-3 border border-indigo-100">
+                        <div class="text-xl">🧑‍🎓👩‍🎓</div>
+                        <p class="text-[10px] text-slate-600 leading-tight">Pelajari lereng visual untuk melihat bagaimana permasalahan menanjak dari ringan ke berat jika tidak segera dikelola.</p>
+                    </div>
+                </div>
+
+                <!-- CONTENT TAB: Kuis Interaktif (Interactive 5-Question Multiple Choice) -->
+                <div id="tab-kuis" class="tab-content hidden flex-grow overflow-y-auto custom-scrollbar pr-1 flex flex-col justify-between">
+                    
+                    <!-- Quiz Progress Indicator -->
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="quiz-question-number" class="text-xs font-bold text-indigo-600">Pertanyaan 1 dari 5</span>
+                        <span id="quiz-score-badge" class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-bold border border-emerald-100">Skor: 0</span>
+                    </div>
+
+                    <!-- Quiz Dynamic Screen Container -->
+                    <div id="quiz-interactive-screen" class="space-y-3 flex-grow">
+                        <!-- Question Text -->
+                        <div class="bg-indigo-50/40 border border-indigo-100/50 p-3 rounded-xl">
+                            <p id="quiz-question-text" class="text-xs font-bold text-slate-800 leading-relaxed">
+                                Mengapa kelompok pertemanan sebaya (peer group) memiliki pengaruh yang sangat dominan terhadap perilaku remaja kelas X SMA?
+                            </p>
+                        </div>
+
+                        <!-- Answer Choices (A - E Options) -->
+                        <div id="quiz-options-container" class="space-y-2">
+                            <!-- Options will be generated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quiz Nav/Action Buttons -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div id="quiz-feedback-banner" class="text-[10px] text-slate-500 font-semibold truncate max-w-[65%]">
+                            Pilihlah salah satu opsi jawaban di atas!
+                        </div>
+                        <button id="quiz-action-btn" onclick="nextQuestion()" disabled class="bg-slate-300 text-white text-xs font-bold py-2 px-4 rounded-xl shadow transition-all duration-300 flex items-center gap-2 cursor-not-allowed">
+                            Lanjut <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teacher Card/Signature -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-[10px] text-slate-400 font-semibold tracking-wider uppercase">Bimbingan & Konseling SMA</span>
+                    </div>
+                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Fase E</span>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: 3D/AR Assemblr Viewport (60%) -->
+            <div class="lg:col-span-7 flex flex-col justify-between bg-white border border-slate-200/60 rounded-2xl p-4 shadow-sm relative overflow-hidden ar-viewport-glow">
+                
+                <!-- Viewport Header controls -->
+                <div class="flex items-center justify-between mb-3 relative z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="p-1 bg-red-100 text-red-600 rounded-lg text-xs font-extrabold flex items-center justify-center animate-pulse">
+                            <span class="w-2 h-2 rounded-full bg-red-600 mr-1"></span> Live
+                        </span>
+                        <span class="text-xs font-bold text-slate-800">Lereng Masalah 3D AR Simulator</span>
+                    </div>
+                    
+                    <!-- Quick action buttons -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="reloadAR()" class="bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 w-8 h-8 rounded-lg flex items-center justify-center transition-all shadow-sm border border-slate-200/50" title="Reload Object">
+                            <i class="fa-solid fa-rotate-right text-xs"></i>
+                        </button>
+                        <button onclick="toggleARInstructions()" class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 w-8 h-8 rounded-lg flex items-center justify-center transition-all shadow-sm border border-indigo-200/30" title="Petunjuk Penggunaan">
+                            <i class="fa-solid fa-info text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assemblr Edu Main Embed Frame -->
+                <div class="relative w-full flex-grow rounded-xl overflow-hidden bg-slate-900 shadow-inner group min-h-[300px] lg:min-h-[400px]">
+                    
+                    <!-- Assemblr Embed IFrame as specified by User -->
+                    <iframe 
+                        id="assemblr-iframe"
+                        src='https://viewer-edu.assemblrworld.com/Embed/-c3lkP7eYGeYmkvvrcVe' 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen 
+                        class="w-full h-full border-0 absolute top-0 left-0 right-0 bottom-0 z-0">
+                    </iframe>
+
+                    <!-- Instructional Overlay on Hover / Start -->
+                    <div id="ar-instructions-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-6 transition-all duration-300 z-10">
+                        <div class="max-w-md text-center">
+                            <div class="w-14 h-14 bg-indigo-500/20 text-indigo-400 border border-indigo-400/40 rounded-full flex items-center justify-center text-2xl mx-auto mb-3 animate-bounce">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-2">Petunjuk Interaksi Simulator Lereng Permasalahan</h4>
+                            <div class="grid grid-cols-3 gap-3 text-slate-300 text-[10px] text-center mb-4">
+                                <div class="p-2 bg-white/5 rounded-lg border border-white/10">
+                                    <i class="fa-solid fa-arrow-pointer text-indigo-400 text-sm mb-1 block"></i>
+                                    <strong>Klik & Tahan</strong> untuk memutar sudut pandang lereng.
+                                </div>
+                                <div class="p-2 bg-white/5 rounded-lg border border-white/10">
+                                    <i class="fa-solid fa-circle-notch text-indigo-400 text-sm mb-1 block"></i>
+                                    <strong>Scroll / Cubit</strong> untuk memperbesar & mengecilkan objek.
+                                </div>
+                                <div class="p-2 bg-white/5 rounded-lg border border-white/10">
+                                    <i class="fa-solid fa-mobile-screen-button text-indigo-400 text-sm mb-1 block"></i>
+                                    <strong>Klik Tombol AR</strong> di pojok kanan bawah jika via seluler.
+                                </div>
+                            </div>
+                            <button onclick="closeARInstructions()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-2 px-5 rounded-xl transition-all shadow-md">
+                                Mulai Eksplorasi 3D
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- Legend of problem slope (Bottom Area of 3D Panel) -->
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    
+                    <!-- Teen Illustrative Concept Design (SVG embedded to prevent image link breaking) -->
+                    <div class="flex items-center gap-2 col-span-1">
+                        <!-- Custom vector art for school kids -->
+                        <svg class="w-10 h-10 character-float" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Aura -->
+                            <circle cx="50" cy="50" r="45" fill="#E0E7FF" />
+                            <!-- Hair Girl -->
+                            <path d="M65 35C65 25 55 20 45 20C35 20 25 25 25 35C25 45 28 48 30 52" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Face -->
+                            <circle cx="45" cy="42" r="16" fill="#FDE047" stroke="#4F46E5" stroke-width="3"/>
+                            <!-- Confused eyes -->
+                            <path d="M40 40C40 40 42 38 42 40" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50 40C50 40 52 38 52 40" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Confused mouth wave -->
+                            <path d="M43 49C44 48 45 49 46 48C47 49 48 48 49 49" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Thinking clouds -->
+                            <circle cx="70" cy="30" r="6" fill="#A5B4FC" />
+                            <circle cx="78" cy="24" r="8" fill="#818CF8" />
+                            <text x="73" y="27" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">?</text>
+                        </svg>
+                        <div class="text-left">
+                            <span class="text-[10px] font-bold text-indigo-600 block">Krisis Identitas</span>
+                            <span class="text-[9px] text-slate-500 leading-none">Masa pencarian jati diri Fase E</span>
+                        </div>
+                    </div>
+
+                    <!-- Legend Items -->
+                    <div class="col-span-2 flex flex-wrap gap-2 justify-start md:justify-end">
+                        <span class="text-[9px] font-bold bg-emerald-100/70 text-emerald-800 px-2 py-1 rounded-md border border-emerald-200">
+                            🟢 Lereng Bawah: Pergaulan Sehat
+                        </span>
+                        <span class="text-[9px] font-bold bg-amber-100/70 text-amber-800 px-2 py-1 rounded-md border border-amber-200">
+                            🟡 Lereng Tengah: Tekanan Emosi
+                        </span>
+                        <span class="text-[9px] font-bold bg-rose-100/70 text-rose-800 px-2 py-1 rounded-md border border-rose-200">
+                            🔴 Lereng Atas: Krisis Identitas
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- SYSTEM FOOTER -->
+        <footer class="relative z-10 flex flex-col sm:flex-row justify-between items-center text-[10px] text-slate-400 pt-3 border-t border-slate-200/60 mt-2">
+            <div>
+                &copy; 2026 Media Pembelajaran Interaktif. All Rights Reserved.
+            </div>
+            <div class="flex items-center gap-3 mt-1 sm:mt-0 font-medium text-slate-500">
+                <span>Rasio 16:9 Landscape Mockup</span>
+                <span>•</span>
+                <span>Dikembangkan oleh Nova Riana, S.Pd.</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active classes from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg text-xs font-bold text-slate-500 hover:text-indigo-600 hover:bg-white/50 transition-all duration-300";
+            });
+
+            // Show target content
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            // Set active class on active button
+            const activeBtn = document.getElementById('btn-' + tabName);
+            activeBtn.className = "tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg text-xs font-bold transition-all duration-300 bg-white text-indigo-600 shadow-sm border border-slate-200/40";
+        }
+
+        // Accordion toggle logic
+        function toggleAccordion(id) {
+            const body = document.getElementById('body-' + id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (body.classList.contains('hidden')) {
+                // Close all others first
+                for (let i = 1; i <= 4; i++) {
+                    document.getElementById('body-materi-' + i).classList.add('hidden');
+                    document.getElementById('icon-materi-' + i).className = "fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300";
+                }
+                
+                // Open selected
+                body.classList.remove('hidden');
+                icon.className = "fa-solid fa-chevron-up text-indigo-500 text-xs transition-transform duration-300";
+            } else {
+                body.classList.add('hidden');
+                icon.className = "fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300";
+            }
+        }
+
+        // AR/3D Instruction Controls
+        function toggleARInstructions() {
+            const overlay = document.getElementById('ar-instructions-overlay');
+            overlay.classList.toggle('hidden');
+        }
+
+        function closeARInstructions() {
+            document.getElementById('ar-instructions-overlay').classList.add('hidden');
+        }
+
+        function reloadAR() {
+            const iframe = document.getElementById('assemblr-iframe');
+            iframe.src = iframe.src; // Reloads the iframe
+            
+            // Show short temporary toast or warning feedback
+            const feedback = document.getElementById('quiz-feedback-banner');
+            const originalText = feedback.innerHTML;
+            feedback.innerHTML = "🔄 Mereset model 3D Assemblr...";
+            setTimeout(() => {
+                feedback.innerHTML = originalText;
+            }, 2000);
+        }
+
+        // --- INTERACTIVE QUIZ ENGINE ---
+        // 5 questions with 5 options, 1 correct answer (Class X SMA Phase E Theme)
+        const quizData = [
+            {
+                question: "Andi sering merasa cemas dan tidak percaya diri saat harus mempresentasikan tugasnya di depan kelas X. Dia takut ditertawakan kelompok pergaulan dominan di kelas. Strategi adaptif yang paling tepat bagi Andi sesuai bimbingan kesehatan mental remaja adalah...",
+                options: [
+                    "A. Membolos pada hari presentasi agar terhindar dari ketakutan sosial.",
+                    "B. Berlatih berbicara di depan cermin, melakukan teknik pernapasan dalam, dan memfokuskan pikiran pada pesan materi bukan opini orang lain.",
+                    "C. Meminta orang tua untuk membujuk pihak sekolah agar meniadakan ujian presentasi selamanya.",
+                    "D. Menggunakan media sosial sepanjang malam guna mengalihkan perhatian dari rasa cemasnya.",
+                    "E. Meniru gaya busana kelompok dominan secara ekstrem agar langsung diakui dan dihormati."
+                ],
+                correctIndex: 1,
+                explanation: "Sangat tepat! Latihan bertahap, regulasi emosi melalui pernapasan, serta pemusatan fokus tugas membantu mengatasi kecemasan sosial secara adaptif."
+            },
+            {
+                question: "Salah satu ciri utama dari krisis identitas diri remaja dalam fase 'Identity vs Role Confusion' menurut teori psikologi perkembangan di kelas X adalah...",
+                options: [
+                    "A. Kemandirian finansial penuh tanpa ketergantungan pada orang tua atau keluarga.",
+                    "B. Kecenderungan mengisolasi diri secara total dari segala aktivitas sosial di lingkungan sekolah.",
+                    "C. Kebingungan menentukan nilai pribadi, arah cita-cita, serta rentannya terombang-ambing oleh pengaruh 'peer pressure'.",
+                    "D. Stabilitas emosi yang sempurna dan tidak mengalami fluktuasi suasana hati (mood swing).",
+                    "E. Penolakan total terhadap semua jenis materi pembelajaran akademik sekolah."
+                ],
+                correctIndex: 2,
+                explanation: "Benar! Remaja kelas X seringkali bergulat mencari nilai hidup, arah karir masa depan, serta sangat sensitif terhadap tekanan kelompok sebaya."
+            },
+            {
+                question: "Dalam konteks 'Lereng Permasalahan Remaja', manakah contoh sikap yang mencerminkan pergaulan sehat (healthy peer support) di sekolah?",
+                options: [
+                    "A. Mengajak teman bersama-sama membolos pelajaran BK karena bosan.",
+                    "B. Saling membandingkan pencapaian nilai media sosial untuk menjatuhkan mental teman yang kurang berprestasi.",
+                    "C. Mendengarkan keluh kesah teman tanpa menghakimi, serta saling memotivasi untuk mengembangkan minat bakat positif.",
+                    "D. Menyembunyikan kesalahan fatal teman demi menjaga solidaritas geng pertemanan.",
+                    "E. Membiarkan teman melampiaskan emosinya dengan melakukan perundungan siber ke kelas lain."
+                ],
+                correctIndex: 2,
+                explanation: "Luar biasa! Hubungan suportif tanpa menghakimi dan saling memotivasi adalah pilar utama pergaulan sehat."
+            },
+            {
+                question: "Ketika terjadi konflik antara minat karir masa depan pilihan Anda sendiri dengan ekspektasi tinggi orang tua, langkah asertif terbaik yang sebaiknya ditempuh adalah...",
+                options: [
+                    "A. Langsung menyetujui tanpa syarat apa pun meski hati nurani menolak, demi menghindari ketegangan keluarga.",
+                    "B. Marah dan menolak berbicara dengan orang tua selama beberapa minggu agar mereka sadar.",
+                    "C. Menulis kemarahan secara kasar di platform media sosial publik agar mendapatkan simpati netizen.",
+                    "D. Melakukan dialog terbuka secara tenang, menyajikan data potensi diri/hasil tes minat bakat dari guru BK, serta mendengarkan sudut pandang orang tua.",
+                    "E. Sengaja mendapatkan nilai buruk pada mata pelajaran terkait agar orang tua menyerah."
+                ],
+                correctIndex: 3,
+                explanation: "Tepat sekali! Komunikasi asertif dua arah yang berbasis data objektif minat bakat adalah solusi paling dewasa."
+            },
+            {
+                question: "Bagaimanakah cara kerja manajemen emosi yang paling direkomendasikan saat seorang remaja mengalami lonjakan amarah atau frustrasi berat?",
+                options: [
+                    "A. Langsung meluapkannya dalam bentuk ucapan sarkastik instan di depan banyak orang.",
+                    "B. Menahan emosi tersebut rapat-rapat dalam waktu lama sampai terlupakan dengan sendirinya.",
+                    "C. Mengambil jeda waktu (time-out) beberapa menit, menerapkan teknik 'deep breathing', lalu menyalurkannya ke aktivitas kreatif atau bercerita ke konselor.",
+                    "D. Mencari kambing hitam dari lingkungan sekitar agar ada objek untuk disalahkan.",
+                    "E. Berhenti berinteraksi dengan dunia luar dan mengurung diri di ruang gelap."
+                ],
+                correctIndex: 2,
+                explanation: "Sempurna! Teknik jeda (time-out) dikombinasikan dengan teknik pernapasan dalam dan katarsis positif sangat ampuh meredam emosi destruktif."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedIndex = null;
+        let answeredList = [];
+
+        function loadQuestion() {
+            const currentData = quizData[currentQuestion];
+            
+            // Reset state
+            selectedIndex = null;
+            document.getElementById('quiz-action-btn').disabled = true;
+            document.getElementById('quiz-action-btn').className = "bg-slate-300 text-white text-xs font-bold py-2 px-4 rounded-xl shadow transition-all duration-300 flex items-center gap-2 cursor-not-allowed";
+            document.getElementById('quiz-feedback-banner').innerHTML = "Pilihlah salah satu opsi jawaban di atas!";
+            document.getElementById('quiz-feedback-banner').className = "text-[10px] text-slate-500 font-semibold truncate max-w-[65%]";
+
+            // Update Progress text
+            document.getElementById('quiz-question-number').innerText = `Pertanyaan ${currentQuestion + 1} dari 5`;
+            document.getElementById('quiz-question-text').innerText = currentData.question;
+
+            // Render options
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            currentData.options.forEach((opt, idx) => {
+                const optBtn = document.createElement('button');
+                optBtn.className = "w-full text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50/80 transition-all text-xs text-slate-700 flex items-start gap-2.5 font-medium";
+                optBtn.onclick = () => selectOption(idx);
+                optBtn.innerHTML = `
+                    <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5" id="opt-badge-${idx}">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span class="leading-snug">${opt.substring(3)}</span>
+                `;
+                optionsContainer.appendChild(optBtn);
+            });
+        }
+
+        function selectOption(idx) {
+            // Only allow selection if not yet confirmed
+            const currentData = quizData[currentQuestion];
+            
+            selectedIndex = idx;
+            
+            // Highlight chosen option
+            for (let i = 0; i < 5; i++) {
+                const badge = document.getElementById(`opt-badge-${i}`);
+                if (badge) {
+                    badge.parentElement.className = "w-full text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50/80 transition-all text-xs text-slate-700 flex items-start gap-2.5 font-medium";
+                    badge.className = "w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 bg-slate-100 text-slate-600";
+                }
+            }
+
+            const activeBadge = document.getElementById(`opt-badge-${idx}`);
+            if (activeBadge) {
+                activeBadge.parentElement.className = "w-full text-left p-2.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/30 transition-all text-xs text-slate-800 flex items-start gap-2.5 font-semibold";
+                activeBadge.className = "w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5";
+            }
+
+            // Enable next action button
+            const actionBtn = document.getElementById('quiz-action-btn');
+            actionBtn.disabled = false;
+            actionBtn.className = "bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 cursor-pointer";
+            document.getElementById('quiz-feedback-banner').innerHTML = "Tekan tombol 'Verifikasi' untuk mengunci jawaban.";
+            document.getElementById('quiz-action-btn').innerHTML = `Verifikasi <i class="fa-solid fa-circle-check"></i>`;
+            document.getElementById('quiz-action-btn').onclick = verifyAnswer;
+        }
+
+        function verifyAnswer() {
+            const currentData = quizData[currentQuestion];
+            const isCorrect = selectedIndex === currentData.correctIndex;
+            
+            // Color code feedback immediately
+            for (let i = 0; i < 5; i++) {
+                const badge = document.getElementById(`opt-badge-${i}`);
+                if (badge) {
+                    badge.parentElement.onclick = null; // Disable clicking after verification
+                    if (i === currentData.correctIndex) {
+                        badge.parentElement.className = "w-full text-left p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/30 transition-all text-xs text-emerald-900 flex items-start gap-2.5 font-bold shadow-sm";
+                        badge.className = "w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5";
+                    } else if (i === selectedIndex) {
+                        badge.parentElement.className = "w-full text-left p-2.5 rounded-xl border border-red-300 bg-red-50/30 transition-all text-xs text-red-900 flex items-start gap-2.5 font-medium";
+                        badge.className = "w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5";
+                    } else {
+                        badge.parentElement.className = "w-full text-left p-2.5 rounded-xl border border-slate-100 bg-slate-50/50 opacity-60 text-xs text-slate-400 flex items-start gap-2.5 font-light";
+                        badge.className = "w-5 h-5 rounded-full border border-slate-200 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5";
+                    }
+                }
+            }
+
+            if (isCorrect) {
+                score += 20;
+                document.getElementById('quiz-score-badge').innerText = `Skor: ${score}`;
+                document.getElementById('quiz-feedback-banner').innerHTML = `✅ ${currentData.explanation}`;
+                document.getElementById('quiz-feedback-banner').className = "text-[10px] text-emerald-600 font-bold max-w-[65%] whitespace-normal";
+            } else {
+                document.getElementById('quiz-feedback-banner').innerHTML = `❌ Jawaban Salah. Penjelasan: ${currentData.explanation}`;
+                document.getElementById('quiz-feedback-banner').className = "text-[10px] text-rose-600 font-bold max-w-[65%] whitespace-normal";
+            }
+
+            // Change button to next
+            const actionBtn = document.getElementById('quiz-action-btn');
+            actionBtn.innerHTML = `Lanjut <i class="fa-solid fa-arrow-right"></i>`;
+            actionBtn.onclick = nextQuestion;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-number').innerText = `Evaluasi Akhir`;
+            const screen = document.getElementById('quiz-interactive-screen');
+            
+            let message = "";
+            let emoji = "";
+            if (score >= 80) {
+                message = "Hebat! Kamu telah memahami dengan sangat matang seluruh aspek pembentukan identitas diri dan tantangan remaja di Kelas X.";
+                emoji = "🏆🎉";
+            } else if (score >= 60) {
+                message = "Cukup Bagus! Kamu sudah memahami beberapa konsep kunci permasalahan remaja, yuk baca-baca lagi materi di lereng 3D agar lebih optimal.";
+                emoji = "⭐🙌";
+            } else {
+                message = "Terus Belajar! Permasalahan masa transisi remaja memerlukan pemahaman mendalam. Jangan ragu berkonsultasi dengan Nova Riana, S.Pd. di ruang BK!";
+                emoji = "📚❤️";
+            }
+
+            screen.innerHTML = `
+                <div class="text-center py-6 bg-indigo-50/40 rounded-2xl border border-indigo-100 p-4">
+                    <div class="text-4xl mb-2">${emoji}</div>
+                    <h3 class="text-base font-bold text-slate-800 mb-1">Kuis Selesai!</h3>
+                    <p class="text-xs text-slate-500 mb-4">Hasil pencapaian evaluasi media pembelajaran interaktif:</p>
+                    
+                    <div class="inline-block bg-white border border-indigo-200 rounded-2xl p-4 shadow-sm mb-4">
+                        <span class="text-sm font-semibold text-slate-500 block uppercase tracking-wider">Skor Akhir</span>
+                        <span class="text-4xl font-black text-indigo-600">${score} <span class="text-xs text-slate-400">/ 100</span></span>
+                    </div>
+                    
+                    <p class="text-xs text-slate-600 leading-relaxed px-2">
+                        ${message}
+                    </p>
+                </div>
+            `;
+
+            const actionBtn = document.getElementById('quiz-action-btn');
+            actionBtn.innerHTML = `Ulangi Kuis <i class="fa-solid fa-rotate-right"></i>`;
+            actionBtn.onclick = resetQuiz;
+            document.getElementById('quiz-feedback-banner').innerHTML = "Kuis selesai dievaluasi.";
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-score-badge').innerText = `Skor: 0`;
+            
+            // Restore quiz layout inside screen
+            const screen = document.getElementById('quiz-interactive-screen');
+            screen.innerHTML = `
+                <div class="bg-indigo-50/40 border border-indigo-100/50 p-3 rounded-xl">
+                    <p id="quiz-question-text" class="text-xs font-bold text-slate-800 leading-relaxed"></p>
+                </div>
+                <div id="quiz-options-container" class="space-y-2"></div>
+            `;
+            
+            loadQuestion();
+        }
+
+        // Initialize first render on window load
+        window.onload = function() {
+            // Toggle the first materi subtopic accordion to display on mount
+            toggleAccordion('materi-1');
+            
+            // Load first question of the quiz
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
